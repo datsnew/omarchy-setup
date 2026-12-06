@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ORIGINAL_DIR=$(pwd)
-REPO_URL="https://github.com/typecraft-dev/dotfiles"
+REPO_URL="git@github.com:datsnew/dotfiles.git"
 REPO_NAME="dotfiles"
 
 is_stow_installed() {
@@ -25,13 +25,14 @@ fi
 # Check if the clone was successful
 if [ $? -eq 0 ]; then
   echo "removing old configs"
-  rm -rf ~/.config/tmux/tmux.conf ~/.config/nvim ~/.config/starship.toml ~/.local/share/nvim/ ~/.cache/nvim/ ~/.config/ghostty/config
+  rm -rf ~/.config/tmux/tmux.conf ~/.config/herdr ~/.config/nvim ~/.config/starship.toml ~/.local/share/nvim/ ~/.cache/nvim/ ~/.config/ghostty/config
 
   cd "$REPO_NAME"
-  stow zshrc
-  stow ghostty
+  # stow zshrc
+  # stow ghostty
   stow tmux
   stow nvim
+  stow herdr
   stow starship
 else
   echo "Failed to clone the repository."

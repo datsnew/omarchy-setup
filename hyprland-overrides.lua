@@ -7,17 +7,17 @@
 --   Hyprland Lua (hl.*):   /usr/share/hypr/stubs/hl.meta.lua
 --   Current bindings:      omarchy menu keybindings --print
 
-local terminal = "ghostty"
-local browser = "google-chrome-stable"
+local terminal = "foot"
+local browser = "firefox-developer-edition"
 
 -- Directory this file lives in, so the script bindings below work wherever the
 -- repo is cloned.
 local repo_dir = debug.getinfo(1, "S").source:match("^@(.*)/")
-  or (os.getenv("HOME") .. "/omarchy-supplement")
+  or (os.getenv("HOME") .. "/omarchy-setup")
 
 -- Use single default monitor (see all monitors with: hyprctl monitors).
 -- NOTE: this overrides ~/.config/hypr/monitors.lua, including its scale.
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 2 })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.4 })
 -- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 2, mirror = "eDP-1" })
 
 -- Lid switch handling is left to Omarchy's stock bindings (see
@@ -65,7 +65,7 @@ o.bind("SUPER + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
 o.bind("SUPER + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
 o.bind("SUPER + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
 
-o.bind("SUPER + SHIFT + R", "Toggle stream reserved area", repo_dir .. "/toggle-stream-reserved.sh")
+-- o.bind("SUPER + SHIFT + R", "Toggle stream reserved area", repo_dir .. "/toggle-stream-reserved.sh")
 
 hl.config({
   misc = {
@@ -77,7 +77,7 @@ hl.config({
     -- Use multiple keyboard layouts and switch between them with Alt + Space.
     -- kb_layout = "us,dk",
     -- kb_options = "compose:caps,grp:alt_space_toggle",
-    kb_options = "ctrl:nocaps",
+    -- kb_options = "ctrl:nocaps",
 
     -- Change speed of keyboard repeat.
     repeat_rate = 50,
